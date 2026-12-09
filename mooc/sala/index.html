@@ -310,11 +310,11 @@ function actRow(a){
 function curso(){
   let h=head('curso')+`<div class="section" data-s="0"><div class="shead"><button class="chev" aria-label="Recolher seção">⌄</button><h3>Área do curso</h3><a href="#curso" class="all" id="all">Contrair tudo</a></div><div class="body">
     ${AREA.map(actRow).join('')}<div class="labeltxt">${I.card}<a href="#licenca">Licença para capacitação</a></div></div></div>`;
-  h+=`<div class="section" data-s="c"><div class="shead"><button class="chev" aria-label="Recolher seção">⌄</button><h3>${COMECE_NOME}</h3></div><div class="body"><img class="label-img" src="visual/etapa0_banner_1200x300.png" alt="Comece aqui: conheça o ProMAC"><div class="meta">O ProMAC, o roteiro de avaliação usado em todo o curso, e o chatbot de teste</div>${COMECE.map(actRow).join('')}</div></div>`;
+  h+=`<div class="section" data-s="c"><div class="shead"><button class="chev" aria-label="Recolher seção">⌄</button><h3>${COMECE_NOME}</h3></div><div class="body"><img class="label-img" src="visual/etapa0_banner_1200x180.png" alt="Comece aqui: conheça o ProMAC"><div class="meta">O ProMAC, o roteiro de avaliação usado em todo o curso, e o chatbot de teste</div>${COMECE.map(actRow).join('')}</div></div>`;
   DATA.etapas.forEach(e=>{
     const prev=e.n>1?`<div class="restr">🔒 Não disponível a menos que: a atividade avaliativa da Etapa ${e.n-1} estiver concluída. <i>(Na simulação, está aberta.)</i></div>`:'';
     h+=`<div class="section" data-s="${e.n}"><div class="shead"><button class="chev" aria-label="Recolher seção">⌄</button><h3>Etapa ${e.n} · ${e.nome}</h3></div><div class="body">${prev}
-      <img class="label-img" src="visual/etapa${e.n}_banner_1200x300.png" alt="Etapa ${e.n}: ${e.nome}">
+      <img class="label-img" src="visual/etapa${e.n}_banner_1200x180.png" alt="Etapa ${e.n}: ${e.nome}">
       <div class="meta">${e.tempo} · ${avOf(e.n).map(x=>x.titulo+" ("+x.pts+" pts)").join(" + ")}</div>
       ${acts(e).map(actRow).join('')}</div></div>`;
   });
